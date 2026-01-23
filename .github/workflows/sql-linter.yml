@@ -6,7 +6,7 @@ on:
       - main  # или ваша основная ветка
   pull_request:
     branches:
-      - main  # или ваша основная ветка
+      - '**'  # или ваша основная ветка
 
 jobs:
   lint:
@@ -16,16 +16,6 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v2
 
-    - name: Install dependencies
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y python3-pip
-
-    - name: Install sql-lint
-      run: pip install git+https://github.com/joereynolds/sql-lint.git
-
     - name: Run SQL Linter
       run: |
-        sql-lint **/*.sql
-
-   
+        docker run --rm -v ${{ github.workspace }}:/workspace -w /workspace joereynolds/sql-lint:latest sql-lint **/*.sql
