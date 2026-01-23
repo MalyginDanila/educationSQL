@@ -18,4 +18,4 @@ jobs:
 
     - name: Run SQL Linter
       run: |
-        docker run --rm -v ${{ github.workspace }}:/workspace -w /workspace joereynolds/sql-lint:latest sql-lint **/*.sql
+        docker run --rm -v ${{ github.workspace }}:/workspace -w /workspace nicolaka/sql-lint sql-lint **/*.sql
