@@ -11,7 +11,7 @@ CREATE TABLE car (
     fuel_type VARCHAR(20),
     seats INT,
     price DECIMAL(10, 2),
-    FOREIGN KEY (model) REFERENCES vehicle(model)
+    FOREIGN KEY (model) REFERENCES vehicle (model)
 );
 
 CREATE TABLE truck (
@@ -21,7 +21,7 @@ CREATE TABLE truck (
     load_capacity DECIMAL(10, 2),
     fuel_type VARCHAR(20),
     price DECIMAL(10, 2),
-    FOREIGN KEY (model) REFERENCES vehicle(model)
+    FOREIGN KEY (model) REFERENCES vehicle (model)
 );
 
 CREATE TABLE motorcycle (
@@ -31,5 +31,5 @@ CREATE TABLE motorcycle (
     fuel_type VARCHAR(20),
     weight DECIMAL(10, 2),
     price DECIMAL(10, 2),
-    FOREIGN KEY (model) REFERENCES vehicle(model)
+    FOREIGN KEY (model) REFERENCES vehicle (model)
 );
