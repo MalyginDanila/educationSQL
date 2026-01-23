@@ -16,9 +16,8 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v2
 
-    - name: Set up SQL Linter
-      run: |
-        sudo apt-get install -y sql-lint  # Установите sql-lint или другой линтер по вашему выбору
+    - name: Install sql-lint
+      run: pip install sql-lint
 
     - name: Run SQL Linter
       run: |
