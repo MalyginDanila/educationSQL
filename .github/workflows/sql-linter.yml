@@ -27,4 +27,4 @@ jobs:
 
     - name: Run SQLFluff Linter
       run: |
-        sqlfluff lint **/*.sql
+        sqlfluff lint --dialect postgres **/*.sql  # Укажите нужный диалект
