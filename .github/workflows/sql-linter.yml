@@ -16,6 +16,10 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v2
 
+    - name: Install sql-lint
+      run: |
+        curl -sSL https://raw.githubusercontent.com/joeyh/sql-lint/master/sql-lint > sql-lint && chmod +x sql-lint
+
     - name: Run SQL Linter
       run: |
-        docker run --rm -v ${{ github.workspace }}:/workspace -w /workspace nicolaka/sql-lint sql-lint **/*.sql
+        ./sql-lint **/*.sql
