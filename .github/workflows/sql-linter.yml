@@ -1,0 +1,30 @@
+name: SQL Linter
+
+on:
+  push:
+    branches:
+      - main  # или ваша основная ветка
+  pull_request:
+    branches:
+      - '**'  # или ваша основная ветка
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v2
+
+    - name: Set up Python
+      uses: actions/setup-python@v2
+      with:
+        python-version: '3.8'  # или другая версия Python
+
+    - name: Install SQLFluff
+      run: |
+        pip install sqlfluff
+
+    - name: Run SQLFluff Linter
+      run: |
+        sqlfluff lint --dialect postgres **/*.sql  # Укажите нужный диалект
